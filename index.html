@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Virtual Studio Pro | AI Real-time Processing</title>
+    <link rel="shortcut icon" href="data:image/x-icon;," type="image/x-icon"> 
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="pro-theme">
+
+    <!-- Premium Navbar -->
+    <nav class="glass-nav">
+        <div class="nav-container">
+            <div class="logo-group">
+                <div class="logo-wrapper">
+                    <!-- Embedded SVG version of the generated logo for speed/cleanliness -->
+                    <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="16" cy="16" r="14" stroke="url(#logo-grad)" stroke-width="2.5"/>
+                        <circle cx="16" cy="16" r="6" fill="url(#logo-grad)"/>
+                        <path d="M16 4V10M16 22V28M4 16H10M22 16H28" stroke="url(#logo-grad)" stroke-width="2" stroke-linecap="round"/>
+                        <defs>
+                            <linearGradient id="logo-grad" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+                                <stop stop-color="#00F2FE"/>
+                                <stop offset="1" stop-color="#4FACFE"/>
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                </div>
+                <h1>Virtual Studio <span class="accent-text">PRO</span></h1>
+            </div>
+            <div class="nav-actions">
+                <div class="status-badge" id="system-status">
+                    <span class="pulse-dot"></span>
+                    Initializing AI
+                </div>
+                <div class="fps-counter" id="fps-display">FPS: 0</div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="app-shell">
+        <!-- Central Processing Hub -->
+        <section class="main-stage">
+            <div class="video-citadel">
+                <video id="webcam-video" autoplay playsinline style="display: none;"></video>
+                <div class="preview-frame">
+                    <canvas id="output-canvas"></canvas>
+                    <div id="loading-overlay" class="overlay init-visible">
+                        <div class="loader-ripple"><div></div><div></div></div>
+                        <p id="loading-text">Calibrating Neural Hub...</p>
+                    </div>
+                </div>
+                
+                <div class="floating-dock">
+                    <button id="snapshotBtn" class="dock-btn btn-primary" title="Quality Snapshot">
+                        <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>
+                        <span>Snapshot</span>
+                    </button>
+                    <div class="divider"></div>
+                    <button id="recordBtn" class="dock-btn btn-danger" title="Start Session Recording">
+                        <div class="record-indicator"></div>
+                        <span>Record</span>
+                    </button>
+                    <span id="recording-timer" class="record-timer" style="display: none;">00:00</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Configuration Sidebar -->
+        <aside class="control-citadel">
+            <div class="glass-card">
+                <div class="card-header">
+                    <h3>AI Processing Stack</h3>
+                    <p>Select one active neural feature</p>
+                </div>
+                
+                <div class="feature-stack">
+                    <div class="dropdown-fancy">
+                        <select id="feature-select" class="styled-select">
+                            <option value="none">None - Optimize Performance</option>
+                            <option value="face" selected>Face Mesh - 468 Neural Points</option>
+                            <option value="hands">Hand Tracking - Gesture Detection</option>
+                            <option value="pose">Pose Estimation - Skeletal Map</option>
+                        </select>
+                    </div>
+                    
+                    <div class="toggle-group">
+                        <label class="toggle-control">
+                            <input type="checkbox" id="mirror-toggle">
+                            <span class="toggle-track"></span>
+                            <span class="toggle-label">Mirror Video Feed</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="glass-card">
+                <div class="card-header">
+                    <h3>Virtual Environment</h3>
+                    <div class="mode-tabs">
+                        <label class="tab-btn"><input type="radio" name="bgMode" value="original"> <span>Raw</span></label>
+                        <label class="tab-btn"><input type="radio" name="bgMode" value="blur" checked> <span>Blur</span></label>
+                        <label class="tab-btn"><input type="radio" name="bgMode" value="image"> <span>Image</span></label>
+                        <label class="tab-btn"><input type="radio" name="bgMode" value="color"> <span>Solid</span></label>
+                    </div>
+                </div>
+
+                <div class="scene-controls">
+                    <!-- Blur Sub-controls -->
+                    <div id="blur-ctrl" class="sub-ctrl">
+                        <div class="range-group">
+                            <label>Background Defocus</label>
+                            <input type="range" id="blurStrength" min="1" max="50" value="15" class="styled-range">
+                        </div>
+                    </div>
+
+                    <!-- Color Sub-controls -->
+                    <div id="color-ctrl" class="sub-ctrl" style="display: none;">
+                        <div class="color-grid">
+                            <input type="color" id="bgColorPicker" value="#6366f1" class="neon-color-picker">
+                            <span>Pick Background Color</span>
+                        </div>
+                    </div>
+
+                    <!-- Image Sub-controls -->
+                    <div id="image-ctrl" class="sub-ctrl" style="display: none;">
+                        <div class="scene-grid">
+                            <div class="scene-thumb active" data-img="https://images.unsplash.com/photo-1497366216548-37526070297c?w=400"></div>
+                            <div class="scene-thumb" data-img="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?w=400"></div>
+                            <div class="scene-thumb" data-img="https://images.unsplash.com/photo-1497215728101-856f4ea42174?w=400"></div>
+                            <label class="scene-thumb custom-scene">
+                                <span>+</span>
+                                <input type="file" id="customBgInput" accept="image/*">
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+    </main>
+
+    <!-- Project Documentation Link -->
+    <footer class="glass-footer">
+        <p>© 2026 Virtual Studio Pro. Managed via local neural core.</p>
+        <div class="footer-links">
+            <a href="https://github.com/samore141025/virtual-background-studio" target="_blank">View on GitHub</a>
+            <span class="sep">|</span>
+            <a href="#" onclick="alert('VBS Pro v2.4.0\nBuilt with MediaPipe & Antigravity AI Core')">Version Info</a>
+        </div>
+    </footer>
+
+    <!-- Core Neural Libraries -->
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/selfie_segmentation/selfie_segmentation.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/face_mesh/face_mesh.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/pose/pose.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js"></script>
+
+    <script src="app.js"></script>
+</body>
+</html>
